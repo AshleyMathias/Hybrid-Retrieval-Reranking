@@ -71,5 +71,5 @@ class BM25Retriever:
         if top_n < 1:
             raise ValueError("top_n must be at least 1.")
         scores = self.model.get_scores(tokenize(query))
-        indices = np.argsort(scores)[::-1][:top_n]
+        indices = np.argsort(-scores, kind="stable")[:top_n]
         return [(self.documents[int(i)], float(scores[int(i)])) for i in indices]
