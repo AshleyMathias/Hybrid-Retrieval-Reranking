@@ -115,6 +115,7 @@ The interface uses the bundled 20-document sample corpus. It is intended for lea
 .
 ├── app.py
 ├── data/
+│   ├── evaluation_queries.json
 │   └── sample_documents.json
 ├── docs/
 │   ├── 01_concepts.md
@@ -124,7 +125,8 @@ The interface uses the bundled 20-document sample corpus. It is intended for lea
 ├── examples/
 │   ├── __init__.py
 │   ├── run_pipeline.py
-│   └── compare_candidate_depths.py
+│   ├── compare_candidate_depths.py
+│   └── evaluate_pipeline.py
 ├── src/
 │   └── hybrid_rag/
 │       ├── __init__.py
@@ -138,6 +140,7 @@ The interface uses the bundled 20-document sample corpus. It is intended for lea
 ├── tests/
 │   ├── test_data.py
 │   ├── test_evaluation.py
+│   ├── test_evaluation_dataset.py
 │   ├── test_fusion.py
 │   ├── test_pipeline.py
 │   ├── test_reranking.py
@@ -176,7 +179,7 @@ Try these comparisons:
 | B | Hybrid (vector + BM25 + RRF) | No |
 | C | Hybrid (vector + BM25 + RRF) | Yes |
 
-Observe both the selected documents and their ordering. If you later add labelled relevance judgments, evaluate Recall@K, MRR, and nDCG@K rather than judging quality only by one example.
+Observe both the selected documents and their ordering. Run `python -m examples.evaluate_pipeline` to compare BM25, vector, hybrid, and reranked results against the bundled hand-labelled query set using Recall@K, MRR, and nDCG@K. The labels are a teaching example; replace or expand them for your own corpus.
 
 ## Use your own documents
 
