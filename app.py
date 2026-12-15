@@ -19,14 +19,11 @@ st.write(
     "observe how the candidate pool and final ranking change."
 )
 
+
 @st.cache_resource(show_spinner="Loading documents and downloading models if needed...")
-def build_pipeline(dense_top_n: int, bm25_top_n: int, final_top_k: int):
+def build_pipeline():
     documents = load_documents(ROOT / "data" / "sample_documents.json")
-    config = RetrievalConfig(
-        dense_top_n=dense_top_n,
-        bm25_top_n=bm25_top_n,
-        final_top_k=final_top_k,
-    )
+    config = RetrievalConfig(dense_top_n=20, bm25_top_n=20, final_top_k=10)
     return HybridRetrievalPipeline(documents, config), len(documents)
 
 
@@ -55,15 +52,16 @@ run = st.button("Run comparison", type="primary", disabled=not query.strip())
 
 if run:
     try:
-        pipeline, document_count = build_pipeline(
-            candidate_depth, candidate_depth, final_top_k
-        )
+        pipeline, document_count = build_pipeline()
         with st.spinner("Searching and reranking candidates..."):
-            results = pipeline.search(query.strip())
+            vector_hits = pipeline.dense.search(query.strip(), final_top_k)
+            comparison = pipeline.search_with_depth(
+                query.strip(), candidate_depth, final_top_k
+            )
 
         st.success(
             f"Searched {document_count} documents · "
-            f"{len(results['candidate_pool'])} unique hybrid candidates · "
+            f"{len(comparison['candidate_pool'])} unique hybrid candidates · "
             f"showing up to {final_top_k} results per method"
         )
 
@@ -73,7 +71,10 @@ if run:
                 st.info("No results returned.")
                 return
             for rank, (doc, score) in enumerate(hits, start=1):
-                with st.expander(f"{rank}. {doc.title}  ·  {score_label}: {score:.4f}", expanded=(rank == 1)):
+                with st.expander(
+                    f"{rank}. {doc.title}  ·  {score_label}: {score:.4f}",
+                    expanded=(rank == 1),
+                ):
                     st.caption(f"Document ID: {doc.id}")
                     st.write(doc.text)
 
@@ -81,18 +82,26 @@ if run:
             ["Vector only", "Hybrid (RRF)", "Hybrid + reranking", "Candidate pool"]
         )
         with vector_tab:
-            show_results("Dense vector search", results["vector_only"], "cosine similarity")
+            show_results("Dense vector search", vector_hits, "cosine similarity")
         with hybrid_tab:
-            show_results("Vector + BM25 + Reciprocal Rank Fusion", results["hybrid"], "RRF score")
+            show_results(
+                "Vector + BM25 + Reciprocal Rank Fusion",
+                comparison["hybrid"],
+                "RRF score",
+            )
         with rerank_tab:
-            show_results("Hybrid retrieval + cross-encoder", results["hybrid_reranked"], "reranker score")
+            show_results(
+                "Hybrid retrieval + cross-encoder",
+                comparison["hybrid_reranked"],
+                "reranker score",
+            )
         with pool_tab:
             st.subheader("Merged candidates before reranking")
             st.write(
                 "This is the unique candidate list produced by RRF. The cross-encoder "
                 "scores query-document pairs and changes the ordering."
             )
-            show_results("RRF candidate pool", results["candidate_pool"], "RRF score")
+            show_results("RRF candidate pool", comparison["candidate_pool"], "RRF score")
     except Exception as exc:
         st.error(f"Something went wrong: {exc}")
         st.exception(exc)
