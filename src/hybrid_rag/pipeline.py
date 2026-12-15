@@ -51,7 +51,9 @@ class HybridRetrievalPipeline:
         if candidate_depth < 1:
             raise ValueError("candidate_depth must be at least 1.")
 
-        result_count = final_top_k or self.config.final_top_k
+        result_count = (
+            self.config.final_top_k if final_top_k is None else final_top_k
+        )
         if result_count < 1:
             raise ValueError("final_top_k must be at least 1.")
 
@@ -68,6 +70,8 @@ class HybridRetrievalPipeline:
 
     def search(self, query: str) -> dict[str, list[tuple[Document, float]]]:
         """Return vector-only, hybrid, and hybrid+reranking results."""
+        if not query.strip():
+            raise ValueError("query must not be empty.")
         dense_hits = self.dense.search(query, self.config.dense_top_n)
         bm25_hits = self.bm25.search(query, self.config.bm25_top_n)
         fused = merge_candidates(dense_hits, bm25_hits, self.config.rrf_k)
