@@ -1,0 +1,63 @@
+name: Streamlit UI smoke test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app.py"
+      - "src/**"
+      - "data/**"
+      - "requirements.txt"
+      - ".github/workflows/streamlit-screenshot.yml"
+      - "scripts/capture_streamlit.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-and-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install project and browser dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Start Streamlit
+        run: |
+          nohup streamlit run app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false > streamlit.log 2>&1 &
+          echo $! > streamlit.pid
+      - name: Run a real retrieval and capture the UI
+        env:
+          HF_HOME: ${{ runner.temp }}/huggingface
+        run: |
+          python scripts/capture_streamlit.py
+      - name: Commit screenshot to README assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/images/streamlit-playground.png
+          if git diff --cached --quiet; then
+            echo "Screenshot is unchanged."
+          else
+            git commit -m "Add screenshot of the running Streamlit playground"
+            git push
+          fi
+      - name: Upload screenshot as workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: streamlit-playground-screenshot
+          path: docs/images/streamlit-playground.png
+          if-no-files-found: ignore
