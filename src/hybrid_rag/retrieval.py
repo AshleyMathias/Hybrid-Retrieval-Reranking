@@ -4,7 +4,6 @@ import re
 
 import numpy as np
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
 
 from .data import Document
 
@@ -20,17 +19,28 @@ def tokenize(text: str) -> list[str]:
 class DenseRetriever:
     """Cosine-similarity retrieval using sentence-transformer embeddings."""
 
-    def __init__(self, documents: list[Document], model_name: str) -> None:
+    def __init__(self, documents: list[Document], model_name: str, model=None) -> None:
         if not documents:
             raise ValueError("Cannot index an empty document collection.")
         self.documents = documents
-        self.model = SentenceTransformer(model_name)
+        if model is None:
+            try:
+                from sentence_transformers import SentenceTransformer
+            except ImportError as exc:
+                raise ImportError(
+                    "Dense retrieval requires sentence-transformers. "
+                    "Install dependencies with: pip install -r requirements.txt"
+                ) from exc
+            model = SentenceTransformer(model_name)
+        self.model = model
         texts = [doc.content for doc in documents]
-        self.embeddings = self.model.encode(
-            texts,
-            normalize_embeddings=True,
-            convert_to_numpy=True,
-            show_progress_bar=True,
+        self.embeddings = np.asarray(
+            self.model.encode(
+                texts,
+                normalize_embeddings=True,
+                convert_to_numpy=True,
+                show_progress_bar=True,
+            )
         )
 
     def search(self, query: str, top_n: int) -> list[tuple[Document, float]]:
