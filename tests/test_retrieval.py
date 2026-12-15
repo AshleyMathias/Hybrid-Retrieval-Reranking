@@ -35,6 +35,8 @@ def test_bm25_retriever_finds_exact_keyword():
     docs = [
         Document("a", "BM25", "keyword retrieval"),
         Document("b", "Vectors", "semantic embeddings"),
+        Document("c", "RAG", "retrieval augmented generation"),
+        Document("d", "Search", "ranking documents with search"),
     ]
     hits = BM25Retriever(docs).search("BM25 keyword", 2)
     assert hits[0][0].id == "a"
