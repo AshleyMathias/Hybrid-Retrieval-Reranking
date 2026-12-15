@@ -1,6 +1,5 @@
 """Dense vector and sparse BM25 candidate retrieval."""
 
-from collections import Counter
 import re
 
 import numpy as np
@@ -35,6 +34,8 @@ class DenseRetriever:
         )
 
     def search(self, query: str, top_n: int) -> list[tuple[Document, float]]:
+        if not query.strip():
+            raise ValueError("query must not be empty.")
         if top_n < 1:
             raise ValueError("top_n must be at least 1.")
         query_vector = self.model.encode(
@@ -55,8 +56,10 @@ class BM25Retriever:
         self.model = BM25Okapi([tokenize(doc.content) for doc in documents])
 
     def search(self, query: str, top_n: int) -> list[tuple[Document, float]]:
+        if not query.strip():
+            raise ValueError("query must not be empty.")
         if top_n < 1:
             raise ValueError("top_n must be at least 1.")
         scores = self.model.get_scores(tokenize(query))
         indices = np.argsort(scores)[::-1][:top_n]
-        return [(self.documents[int(i)], float(scores[i])) for i in indices]
+        return [(self.documents[int(i)], float(scores[int(i)])) for i in indices]
