@@ -49,7 +49,7 @@ Retrieval and reranking solve different problems: retrieval aims for good **cand
 
 ## Important: numbers are configurable examples
 
-The project defaults are deliberately small enough for a laptop demo. You can increase them when using a larger corpus:
+The bundled sample corpus contains a small set of teaching documents so that the mechanics are easy to inspect. The values below describe a larger-scale configuration you can try after adding your own data; they are not the sizes used by the default demo.
 
 | Stage | Example size | Meaning |
 |---|---:|---|
@@ -74,7 +74,7 @@ These are illustrative settings, not a promise that reranking always improves ev
 **Windows (PowerShell):**
 ```powershell
 python -m venv .venv
-.venv\\Scripts\\Activate.ps1
+.venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux:**
@@ -108,6 +108,7 @@ The first run downloads the sentence-transformer and cross-encoder models from H
 │   ├── 02_experiments.md
 │   └── 03_tuning.md
 ├── examples/
+│   ├── __init__.py
 │   └── run_pipeline.py
 ├── src/
 │   └── hybrid_rag/
@@ -168,6 +169,14 @@ Start with the JSON format used in `data/sample_documents.json`:
 ```
 
 Add more objects to the JSON array. Keep each item focused on one passage for this introductory demo. For large files, split documents into chunks before indexing; chunking strategy is an important experiment of its own.
+
+## Run the tests
+
+```bash
+python -m pytest
+```
+
+The included test checks the Reciprocal Rank Fusion implementation.
 
 ## Limitations
 
