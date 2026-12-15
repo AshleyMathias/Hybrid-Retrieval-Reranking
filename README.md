@@ -72,10 +72,10 @@ The bundled sample corpus contains a small set of teaching documents so that the
 
 | Stage | Example size | Meaning |
 |---|---:|---|
-| Corpus | 1,000+ | Documents available to search |
-| Vector retrieval | 100 | Dense candidates |
-| BM25 retrieval | 100 | Sparse candidates |
-| Fused pool | Up to 200 | Unique candidates after merging (may be fewer due to overlap) |
+| Corpus | 10,000+ | Documents available to search |
+| Vector retrieval | 100–250 | Dense candidates |
+| BM25 retrieval | 100–250 | Sparse candidates |
+| Fused pool | Approximately 200–500 | Unique candidates after merging (may be fewer due to overlap) |
 | Reranked output | 5–10 | Final context documents |
 
 These are illustrative settings, not a promise that reranking always improves every metric. Measure the results on your own dataset.
@@ -128,17 +128,26 @@ The first launch downloads the embedding and reranker models. In the sidebar, ch
 
 The interface uses the bundled 20-document sample corpus. It is intended for learning and experimentation, not production deployment.
 
+### Streamlit playground screenshot
+
+The screenshot below is captured by the repository's UI smoke-test workflow after it launches the app and runs a real sample query. It is not a hand-drawn mock-up.
+
+![Running Streamlit playground showing vector-only, hybrid, hybrid-plus-reranking, and candidate-pool results](docs/images/streamlit-playground.png)
+
 ## Project structure
 
 ```text
 .
 ├── app.py
+├── scripts/
+│   └── capture_streamlit.py
 ├── data/
 │   ├── evaluation_queries.json
 │   └── sample_documents.json
 ├── docs/
 │   ├── images/
-│   │   └── main-architecture.svg
+│   │   ├── main-architecture.svg
+│   │   └── streamlit-playground.png
 │   ├── 01_concepts.md
 │   ├── 02_experiments.md
 │   ├── 03_tuning.md
