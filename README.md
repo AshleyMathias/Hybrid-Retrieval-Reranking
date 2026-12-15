@@ -38,6 +38,25 @@ Given a query and a collection of documents, the pipeline:
                        RAG / LLM CONTEXT
 ```
 
+## Main architecture
+
+This is the architecture behind the project. The scale figures in the diagram describe an illustrative larger deployment, not the bundled demo corpus.
+
+<p align="center">
+  <img src="docs/images/main-architecture.svg" alt="Hybrid retrieval and reranking architecture: a 10,000+ document corpus feeds parallel vector and BM25 search, candidate fusion and deduplication, cross-encoder reranking, and a final Top 5–10 context set for the LLM." width="100%">
+</p>
+
+The flow is:
+
+1. **Document corpus:** policies, reports, guides and knowledge articles are indexed for retrieval.
+2. **Parallel retrieval:** vector search finds semantic matches while BM25 finds exact terms, names and identifiers.
+3. **Merge and deduplicate:** combine both candidate lists. This repository uses **Reciprocal Rank Fusion (RRF)** as its rank-fusion method; it does not add raw vector and BM25 scores together.
+4. **Candidate pool:** an illustrative larger setup may produce roughly 200–500 unique candidates, depending on the retrieval depth and overlap between retrievers.
+5. **Reranking:** a cross-encoder scores each query–document pair and reorders the candidate pool.
+6. **Final context:** pass the strongest 5–10 passages to the RAG/LLM stage.
+
+The diagram's 10,000+ documents, 200–500 candidates and Top 5–10 output are architectural examples. The included learning dataset has 20 documents; change the candidate-depth settings and corpus to experiment at a larger scale.
+
 ## Why use this approach?
 
 - **Vector search** can retrieve conceptually related passages even when they do not share exact words with the query.
@@ -118,6 +137,8 @@ The interface uses the bundled 20-document sample corpus. It is intended for lea
 │   ├── evaluation_queries.json
 │   └── sample_documents.json
 ├── docs/
+│   ├── images/
+│   │   └── main-architecture.svg
 │   ├── 01_concepts.md
 │   ├── 02_experiments.md
 │   ├── 03_tuning.md
