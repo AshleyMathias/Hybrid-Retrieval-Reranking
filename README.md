@@ -170,6 +170,7 @@ Follow the guides in [docs/](docs/):
 1. [Core concepts](docs/01_concepts.md)
 2. [Three retrieval experiments](docs/02_experiments.md)
 3. [Tuning and evaluation](docs/03_tuning.md)
+4. [Candidate-depth experiment](docs/04_candidate_depth_experiment.md)
 
 Try these comparisons:
 
@@ -179,7 +180,7 @@ Try these comparisons:
 | B | Hybrid (vector + BM25 + RRF) | No |
 | C | Hybrid (vector + BM25 + RRF) | Yes |
 
-Observe both the selected documents and their ordering. Run `python -m examples.evaluate_pipeline` to compare BM25, vector, hybrid, and reranked results against the bundled hand-labelled query set using Recall@K, MRR, and nDCG@K. The labels are a teaching example; replace or expand them for your own corpus.
+Observe both the selected documents and their ordering. Run `python -m examples.compare_candidate_depths` to observe how candidate depth changes the fused pool. Run `python -m examples.evaluate_pipeline` to compare BM25, vector, hybrid, and reranked results against the bundled hand-labelled query set using Recall@K, MRR, and nDCG@K. The labels are a teaching example; replace or expand them for your own corpus.
 
 ## Use your own documents
 
