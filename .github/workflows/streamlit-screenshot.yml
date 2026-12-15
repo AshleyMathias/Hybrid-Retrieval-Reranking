@@ -36,8 +36,25 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Start Streamlit
         run: |
-          nohup streamlit run app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false > streamlit.log 2>&1 &
+          nohup streamlit run app.py --server.headless true --server.port 8501 --server.address 127.0.0.1 --browser.gatherUsageStats false > streamlit.log 2>&1 &
           echo $! > streamlit.pid
+      - name: Wait for Streamlit to become healthy
+        run: |
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent http://127.0.0.1:8501/_stcore/health >/dev/null; then
+              echo "Streamlit is healthy."
+              exit 0
+            fi
+            if ! kill -0 "$(cat streamlit.pid)" 2>/dev/null; then
+              echo "Streamlit exited before becoming healthy."
+              cat streamlit.log
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "Streamlit did not become healthy within 180 seconds."
+          cat streamlit.log
+          exit 1
       - name: Run a real retrieval and capture the UI
         env:
           HF_HOME: ${{ runner.temp }}/huggingface
