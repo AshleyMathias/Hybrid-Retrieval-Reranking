@@ -1,0 +1,76 @@
+[
+  {
+    "id": "q1",
+    "query": "How does BM25 help retrieve exact technical identifiers?",
+    "relevance": {
+      "rag-003": 3,
+      "rag-015": 3,
+      "rag-019": 1
+    }
+  },
+  {
+    "id": "q2",
+    "query": "What is reciprocal rank fusion and why combine rankings by position?",
+    "relevance": {
+      "rag-005": 3,
+      "rag-004": 1
+    }
+  },
+  {
+    "id": "q3",
+    "query": "How does a cross encoder rerank retrieved passages?",
+    "relevance": {
+      "rag-006": 3,
+      "rag-007": 2,
+      "rag-014": 2,
+      "rag-017": 1
+    }
+  },
+  {
+    "id": "q4",
+    "query": "Why can a reranker not recover a document that retrieval missed?",
+    "relevance": {
+      "rag-020": 3,
+      "rag-019": 2,
+      "rag-007": 1
+    }
+  },
+  {
+    "id": "q5",
+    "query": "How can I measure retrieval quality with recall MRR and nDCG?",
+    "relevance": {
+      "rag-008": 3,
+      "rag-009": 3,
+      "rag-010": 3,
+      "rag-018": 2
+    }
+  },
+  {
+    "id": "q6",
+    "query": "How does semantic vector search find passages with different wording?",
+    "relevance": {
+      "rag-002": 3,
+      "rag-012": 2,
+      "rag-004": 1
+    }
+  },
+  {
+    "id": "q7",
+    "query": "How many passages should be sent as context to an LLM?",
+    "relevance": {
+      "rag-013": 3,
+      "rag-007": 2,
+      "rag-014": 1
+    }
+  },
+  {
+    "id": "q8",
+    "query": "Why combine semantic and keyword retrieval for RAG?",
+    "relevance": {
+      "rag-004": 3,
+      "rag-001": 2,
+      "rag-002": 2,
+      "rag-003": 2
+    }
+  }
+]
