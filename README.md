@@ -113,26 +113,36 @@ The interface uses the bundled 20-document sample corpus. It is intended for lea
 
 ```text
 .
+├── app.py
 ├── data/
 │   └── sample_documents.json
 ├── docs/
 │   ├── 01_concepts.md
 │   ├── 02_experiments.md
-│   └── 03_tuning.md
+│   ├── 03_tuning.md
+│   └── 04_candidate_depth_experiment.md
 ├── examples/
 │   ├── __init__.py
-│   └── run_pipeline.py
+│   ├── run_pipeline.py
+│   └── compare_candidate_depths.py
 ├── src/
 │   └── hybrid_rag/
 │       ├── __init__.py
 │       ├── config.py
 │       ├── data.py
+│       ├── evaluation.py
 │       ├── retrieval.py
 │       ├── fusion.py
 │       ├── reranking.py
 │       └── pipeline.py
 ├── tests/
-│   └── test_fusion.py
+│   ├── test_data.py
+│   ├── test_evaluation.py
+│   ├── test_fusion.py
+│   ├── test_pipeline.py
+│   ├── test_reranking.py
+│   └── test_retrieval.py
+├── .github/workflows/ci.yml
 ├── .env.example
 ├── .gitignore
 └── requirements.txt
@@ -188,7 +198,7 @@ Add more objects to the JSON array. Keep each item focused on one passage for th
 python -m pytest
 ```
 
-The included test checks the Reciprocal Rank Fusion implementation.
+The unit tests cover document loading, dense and BM25 retrieval behavior, RRF fusion, reranking, pipeline validation, and ranking metrics. CI runs the suite on Python 3.10, 3.11, and 3.12 without downloading neural model weights; model-backed integration checks are a separate step.
 
 ## Limitations
 
