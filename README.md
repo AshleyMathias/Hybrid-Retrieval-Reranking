@@ -97,6 +97,18 @@ python -m examples.run_pipeline
 
 The first run downloads the sentence-transformer and cross-encoder models from Hugging Face. Subsequent runs reuse the local cache.
 
+## Interactive playground (Streamlit)
+
+Launch a browser-based interface to compare the three retrieval strategies and tune candidate depth and final Top-K:
+
+```bash
+streamlit run app.py
+```
+
+The first launch downloads the embedding and reranker models. In the sidebar, change the number of candidates retrieved by each retriever and the final Top-K. Enter a query, then compare the result lists in separate tabs. The Candidate Pool tab shows the fused documents before reranking.
+
+The interface uses the bundled 20-document sample corpus. It is intended for learning and experimentation, not production deployment.
+
 ## Project structure
 
 ```text
