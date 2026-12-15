@@ -1,0 +1,102 @@
+[
+  {
+    "id": "rag-001",
+    "title": "Why retrieval matters in RAG",
+    "text": "Retrieval-Augmented Generation grounds language model responses in external evidence. A retriever searches a document collection and selects passages that can be supplied to the model as context."
+  },
+  {
+    "id": "rag-002",
+    "title": "Dense vector retrieval",
+    "text": "Dense retrieval encodes queries and documents into embedding vectors. Similarity search finds passages whose semantic representations are close, even when the query and passage use different words."
+  },
+  {
+    "id": "rag-003",
+    "title": "BM25 keyword retrieval",
+    "text": "BM25 is a sparse lexical ranking function. It scores documents using query-term frequency, inverse document frequency, and document length normalization. It is useful for exact words, names, and identifiers."
+  },
+  {
+    "id": "rag-004",
+    "title": "Hybrid retrieval",
+    "text": "Hybrid retrieval combines dense semantic search and sparse lexical search. The two approaches can find complementary relevant passages, improving the chance that useful evidence enters the candidate set."
+  },
+  {
+    "id": "rag-005",
+    "title": "Reciprocal Rank Fusion",
+    "text": "Reciprocal Rank Fusion combines multiple ranked lists using each document's position. It adds one over a smoothing constant plus rank. RRF avoids directly combining incompatible raw scores from different retrievers."
+  },
+  {
+    "id": "rag-006",
+    "title": "Cross-encoder reranking",
+    "text": "A cross-encoder jointly processes a query and a candidate passage to estimate their relevance. It is typically slower than first-stage retrieval, so it is applied to a shortlist and sorts candidates by its relevance score."
+  },
+  {
+    "id": "rag-007",
+    "title": "Candidate generation and reranking",
+    "text": "A common retrieval architecture first retrieves dozens or hundreds of candidates, then reranks them and keeps a small Top-K set. Candidate retrieval prioritizes recall and reranking focuses on ordering the most relevant passages near the top."
+  },
+  {
+    "id": "rag-008",
+    "title": "Recall at K",
+    "text": "Recall at K measures the fraction of all known relevant documents that appear among the first K retrieved results. It is useful for evaluating whether the first-stage retriever finds the relevant evidence."
+  },
+  {
+    "id": "rag-009",
+    "title": "Mean Reciprocal Rank",
+    "text": "Mean Reciprocal Rank evaluates the rank of the first relevant result across queries. A higher reciprocal rank means the first relevant document appears closer to the top of the result list."
+  },
+  {
+    "id": "rag-010",
+    "title": "Normalized Discounted Cumulative Gain",
+    "text": "nDCG evaluates ranked results using graded relevance labels and discounts relevant documents that appear lower in the list. It is useful when relevance has multiple levels rather than only relevant or not relevant."
+  },
+  {
+    "id": "rag-011",
+    "title": "Chunking documents",
+    "text": "Long documents are often split into smaller chunks before indexing. Chunk size and overlap affect retrieval quality: chunks that are too large may contain unrelated details, while chunks that are too small can lose context."
+  },
+  {
+    "id": "rag-012",
+    "title": "Embedding model choice",
+    "text": "Embedding models map text into a vector space. Model choice, language coverage, domain vocabulary, and embedding normalization can affect nearest-neighbor retrieval quality."
+  },
+  {
+    "id": "rag-013",
+    "title": "Top-K context selection",
+    "text": "The final Top-K parameter controls how many passages are passed to the next stage or language model. Too few may omit evidence; too many can increase latency, cost, and distracting context."
+  },
+  {
+    "id": "rag-014",
+    "title": "Reranking latency",
+    "text": "Cross-encoder reranking requires a model inference for every query and candidate pair. Reranking a smaller candidate pool can improve efficiency compared with applying a cross-encoder to an entire large corpus."
+  },
+  {
+    "id": "rag-015",
+    "title": "Exact technical identifiers",
+    "text": "Keyword retrieval can be valuable for exact technical identifiers such as error codes, model numbers, ticket IDs, API names, and product SKUs that semantic embeddings may not prioritize reliably."
+  },
+  {
+    "id": "rag-016",
+    "title": "Vector similarity is not relevance",
+    "text": "A high embedding similarity score does not guarantee that a passage answers the query. Similarity is a first-stage signal, and a relevance model or human evaluation can provide a more focused assessment."
+  },
+  {
+    "id": "rag-017",
+    "title": "Reranker score interpretation",
+    "text": "Cross-encoder scores are model-specific ranking signals. They should usually be used to sort candidates, not interpreted as calibrated probabilities or directly compared with BM25 or cosine similarity scores."
+  },
+  {
+    "id": "rag-018",
+    "title": "Build a retrieval evaluation set",
+    "text": "A retrieval evaluation set contains representative queries and relevance judgments for documents. It allows teams to compare retrievers and rerankers using repeatable metrics instead of relying on a few subjective examples."
+  },
+  {
+    "id": "rag-019",
+    "title": "Hybrid retrieval failure modes",
+    "text": "Hybrid retrieval can still miss useful evidence if both retrievers fail to return it. Candidate depth, tokenization, document chunking, metadata filters, and domain-specific vocabulary should be checked when recall is low."
+  },
+  {
+    "id": "rag-020",
+    "title": "Reranking does not recover missing candidates",
+    "text": "A reranker can reorder only the documents it receives. It cannot recover a relevant document that was absent from the candidate pool, so first-stage candidate recall remains essential."
+  }
+]
